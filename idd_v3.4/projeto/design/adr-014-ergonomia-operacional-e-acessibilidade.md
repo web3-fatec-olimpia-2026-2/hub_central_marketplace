@@ -2,6 +2,8 @@
 
 > **Declaração de Integridade Acadêmica:** Este conteúdo foi produzido com auxílio de IA.
 
+> **Relacionado:** o [ADR 022](adr-022-ergonomia-operacional-temas-e-grid.md) registra a mesma decisão. Em 28/12/2026, as seções 3 e 4 deste ADR, que estavam em branco, receberam o texto dele.
+
 ## 1. Contexto
 
 **Ergonomia Operacional e Acessibilidade**: Operadores de armazém e gestores de e-commerce trabalham em ambientes variados (telas industriais de baixa luminosidade, dispositivos móveis em estoque e desktops de escritório), demandando interface com suporte a temas visuais ergonômicos e responsividade estrita sem quebra de layout.
@@ -14,11 +16,19 @@
 
 ## 3. Alternativa Descartada
 
-#incluir sugestão aqui
+**Deixar o layout fixo com um tema só e sem adaptação para celular**
+
+  - Por que foi descartada: Ficaria muito ruim de enxergar em lugares com pouca luz e quebraria a tela nos dispositivos móveis do estoque.
 
 ## 4. Consequência
 
-#incluir sugestão aqui
+### Ganhos Reais:
+- **Ergonomia Operacional Multiamplar**: Suporte a diferentes turnos e ambientes físicos de trabalho com alternância imediata de contraste e luminosidade.
+- **Eficiência e Performance**: Zero overhead no banco de dados e zero requisições HTTP adicionais para persistência de tema.
+- **Navegação Intuitiva e Sem Quebras**: Eliminação de barras de rolagem horizontal espúrias e agrupamento coerente de módulos na página principal.
+
+### Custos e Limitações Assumidas:
+- **Dependência de Armazenamento Local no Navegador**: Caso o operador limpe o cache e o armazenamento local do navegador, o tema reverte para o modo Padrão/Sistema até nova seleção.
 
 ## 5. Commit
 

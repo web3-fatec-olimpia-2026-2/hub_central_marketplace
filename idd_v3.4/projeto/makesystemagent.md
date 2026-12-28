@@ -57,14 +57,14 @@
 
 | Item | Valor |
 | :--- | :--- |
-| Última atualização | 2026-12-27 — Claude Code (Opus 5.6), entrada #027 |
+| Última atualização | 2026-12-27 — Claude Code (Opus 5.6), entrada #028 |
 | Fase | Adoção do padrão v3.4 **concluída** em 27/12/2026 (#023); itens de publicação adiados |
-| Repositório Git | `web3-fatec-olimpia-2026-2/hub_central_marketplace` (público). `main` em `475ee1d`, com o v3.4 e a #026 mesclados nos três repositórios |
-| Branch atual / PR aberto | `branch/correcoes-webhooks` / nenhum |
+| Repositório Git | `web3-fatec-olimpia-2026-2/hub_central_marketplace` (público). `main` em `fc082d9`, com o v3.4, a #026 e a #027 mesclados nos três repositórios |
+| Branch atual / PR aberto | `branch/adr-014` / nenhum |
 | Ambiente | WSL 2, Django 6.1.4, `.venv` e `.env` locais; SQLite local |
 | Testes (linha de base) | `pytest`: 469 aprovados, com e sem `.env`. Com `DEBUG=True` ou `REDIS_URL`, `check` sem erros; `makemigrations --check` sem mudanças |
 | Segurança externa | Pendente de endereço público; cabeçalhos conferidos localmente com gunicorn (#019) |
-| Decisões pendentes do responsável | Seções 3 e 4 do ADR 014, a cargo da equipe; só na publicação: provedor de e-mail e KMS; itens **[PREENCHER]** do `project_spec.md` (§3.4) |
+| Decisões pendentes do responsável | Só na publicação: provedor de e-mail e KMS; itens **[PREENCHER]** do `project_spec.md` (§3.4) |
 | Próximo passo recomendado | Receber o cancelamento feito no marketplace e devolver as unidades (RN-05) |
 | Recomendação opcional, fora do v3.4 | CI reprovar também por linter, auditoria de pacotes e cobertura; decidir com a equipe |
 
@@ -139,7 +139,7 @@ Resumo do estado de cada ADR. O texto completo (contexto, decisão, implementaç
 | [ADR-011 (state)](design/substituidos/adr-011-padrao-state-maquina-estados-ciclo-anuncios.md) | Padrão Comportamental State (Máquina de Estados) para Ciclo de Vida e Sincronização Dinâmica de Anúncios | State Pattern (Finite State Machine) | `34f5b3f`, `a7463b4`, `fe29593` | Substituído pela revisão (Estado Derivado) |
 | [ADR-012](design/adr-012-mocking-modo-hibrido-feature-flags.md) | Camada de Mocking, Modo Híbrido e Feature Flags para Simulação de Ambiente e Alternância OAuth | Feature Toggle Pattern / Mocking | `1baa5b9`, `bee4786`, `745f074` | Em vigor |
 | [ADR-013 (segurança)](design/adr-013-seguranca-defensiva-apresentacao-governanca.md) | Segurança Defensiva na Camada de Apresentação, Prevenção de Information Leakage e Governança de Código | Hardening Anti-Leakage / AI Governance | `d58cc2e`, `7aa267f`, `5dedfaa`, `2a6a90a`, `a4b7c89` | Em vigor |
-| [ADR-014 (ergonomia)](design/adr-014-ergonomia-operacional-e-acessibilidade.md) | Ergonomia Operacional e Acessibilidade | Design System Acessível (WCAG 2.1) | `5dedfaa`, `a4b7c89`, `2a6a90a` | Em vigor; faltam as seções 3 e 4 |
+| [ADR-014 (ergonomia)](design/adr-014-ergonomia-operacional-e-acessibilidade.md) | Ergonomia Operacional e Acessibilidade | Design System Acessível (WCAG 2.1) | `5dedfaa`, `a4b7c89`, `2a6a90a` | Em vigor; mesma decisão do ADR-022 |
 | [ADR-015 (service)](design/adr-015-extrair-service-da-view-anuncio-toggle-ignorar.md) | Extrair um Service da view AnuncioToggleIgnorarView | Domain Service Pattern / Separação de Camadas | `5511bdd`, `1c0ff41` | Em vigor (#024) |
 | [ADR-016](design/adr-016-nao-adocao-padrao-mvvm-django-mvt.md) | Decisão de Não Adoção do Padrão MVVM (Uso Nativo de Django MVT) | MVVM (Não aplicado — MVT/HTMX) | `7d35b3a` | Em vigor |
 | [ADR-017](design/adr-017-adocao-padrao-adapter-conectores-e-mongodb.md) | Formalização do Padrão Adapter nos Conectores Externos e MongoDB | Adapter Pattern (Semi-implantado) | `7d35b3a` | Em implantação |
@@ -256,6 +256,13 @@ Itens do Doc ① §23.1 e §23.4, feitos **antes da primeira funcionalidade de d
 ---
 
 ## 6. Registro de alterações (mais recente no topo)
+
+### [2026-12-28] #028 — ADR 014 completo
+
+- **Problema:** "Alternativa Descartada" e "Consequência" tinham só o texto de modelo.
+- **Correção:** receberam o texto do ADR 022, que a equipe já havia escrito para a mesma decisão e os mesmos commits. Uma nota no ADR 014 diz isso. Nenhuma decisão nem numeração mudou.
+- **Testes:** `apps/core/test_caderno_design.py`, aprovado.
+- **Commit:** só documentação, no mesmo commit desta entrada.
 
 ### [2026-12-28] #027 — Avisos de marketplace: segredo de exemplo e aviso sem assinatura
 
